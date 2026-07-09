@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+
+<html class="light" lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Anabellecipes - Criar Receita</title>
+<!-- Google Fonts: Plus Jakarta Sans for Headlines, Work Sans for Body -->
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;family=Work+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary": "#ffffff",
+                        "surface-container-low": "#fff1ed",
+                        "tertiary": "#106d20",
+                        "on-background": "#2c160e",
+                        "surface-dim": "#fbd1c4",
+                        "surface-container-highest": "#ffdbd0",
+                        "tertiary-fixed-dim": "#82db7e",
+                        "secondary": "#835500",
+                        "surface": "#fff8f6",
+                        "on-primary-container": "#572800",
+                        "surface-container": "#ffe9e3",
+                        "primary-fixed-dim": "#ffb786",
+                        "on-error": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "surface-variant": "#ffdbd0",
+                        "inverse-surface": "#442a22",
+                        "primary": "#964900",
+                        "error": "#ba1a1a",
+                        "on-surface-variant": "#574235",
+                        "on-secondary-fixed-variant": "#633f00",
+                        "on-error-container": "#93000a",
+                        "inverse-on-surface": "#ffede8",
+                        "background": "#fff8f6",
+                        "surface-container-high": "#ffe2da",
+                        "secondary-fixed": "#ffddb4",
+                        "surface-bright": "#fff8f6",
+                        "tertiary-container": "#5ab059",
+                        "tertiary-fixed": "#9df898",
+                        "on-secondary-container": "#704800",
+                        "on-surface": "#2c160e",
+                        "on-tertiary-fixed": "#002204",
+                        "on-tertiary-fixed-variant": "#005312",
+                        "on-tertiary-container": "#003f0b",
+                        "primary-container": "#f57c00",
+                        "surface-tint": "#964900",
+                        "on-primary-fixed": "#311300",
+                        "on-secondary-fixed": "#291800",
+                        "on-primary-fixed-variant": "#723600",
+                        "secondary-fixed-dim": "#ffb954",
+                        "secondary-container": "#feb64c",
+                        "outline-variant": "#dec1af",
+                        "surface-container-lowest": "#ffffff",
+                        "outline": "#8b7263",
+                        "on-primary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "inverse-primary": "#ffb786",
+                        "primary-fixed": "#ffdcc6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "8px",
+                        "margin-mobile": "16px",
+                        "md": "24px",
+                        "xs": "4px",
+                        "lg": "48px",
+                        "sm": "12px",
+                        "gutter": "24px",
+                        "xl": "64px",
+                        "container-max": "1200px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "headline-xl": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "body-md": ["Work Sans"],
+                        "label-lg": ["Work Sans"],
+                        "label-md": ["Work Sans"],
+                        "body-lg": ["Work Sans"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        body {
+            background-color: #fff8f6;
+            color: #2c160e;
+        }
+        .form-input-shadow {
+            box-shadow: 0px 4px 12px rgba(245, 124, 0, 0.08);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #fff8f6;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #dec1af;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md antialiased overflow-x-hidden">
+<!-- Top AppBar -->
+<header class="fixed top-0 z-50 w-full bg-surface shadow-[0px_4px_12px_rgba(245,124,0,0.08)] h-16">
+<div class="flex justify-between items-center w-full px-margin-mobile md:px-gutter max-w-container-max mx-auto h-full">
+<div class="flex items-center gap-4">
+<button class="p-2 -ml-2 rounded-full hover:bg-surface-container-low transition-colors duration-200 active:scale-95">
+<span class="material-symbols-outlined text-primary">arrow_back</span>
+</button>
+<h1 class="text-headline-md font-headline-md text-primary font-bold">Criar Nova Receita</h1>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 rounded-full hover:bg-surface-container-low transition-colors duration-200">
+<span class="material-symbols-outlined text-on-surface-variant">account_circle</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="pb-32 px-margin-mobile md:px-gutter max-w-3xl mx-auto pt-24">
+<!-- Recipe Creation Form -->
+<form class="space-y-8" id="recipeForm">
+<!-- Recipe Name -->
+<div class="space-y-2">
+<label class="block font-label-lg text-on-surface" for="recipeName">Nome da Receita</label>
+<input class="w-full h-12 px-4 rounded-lg bg-surface-container-lowest border-outline border focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all font-body-md text-on-surface form-input-shadow outline-none" id="recipeName" name="recipeName" placeholder="ex: Massa de Domingo da Vovó" type="text"/>
+</div>
+<!-- Description -->
+<div class="space-y-2">
+<label class="block font-label-lg text-on-surface" for="description">Descrição</label>
+<textarea class="w-full p-4 rounded-lg bg-surface-container-lowest border-outline border focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all font-body-md text-on-surface form-input-shadow outline-none resize-none custom-scrollbar" id="description" name="description" placeholder="Conte-nos a história por trás desta receita ou um breve resumo..." rows="3"></textarea>
+</div>
+<!-- Ingredients & Steps -->
+<div class="grid grid-cols-1 gap-8">
+<!-- Ingredients Section -->
+<div class="space-y-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">shopping_basket</span>
+<label class="block font-headline-md text-on-surface" for="ingredients">Ingredientes</label>
+</div>
+<p class="text-label-md text-on-surface-variant italic">Insira um ingrediente por linha.</p>
+<textarea class="w-full p-4 rounded-lg bg-surface-container-lowest border-outline border focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all font-body-md text-on-surface form-input-shadow outline-none custom-scrollbar" id="ingredients" name="ingredients" placeholder="2 xícaras de Farinha
+1 colher de chá de Sal
+2 Ovos grandes..." rows="8"></textarea>
+</div>
+<!-- Preparation Steps Section -->
+<div class="space-y-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">restaurant_menu</span>
+<label class="block font-headline-md text-on-surface" for="steps">Passos de Preparação</label>
+</div>
+<p class="text-label-md text-on-surface-variant italic">Insira cada passo em uma nova linha.</p>
+<textarea class="w-full p-4 rounded-lg bg-surface-container-lowest border-outline border focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all font-body-md text-on-surface form-input-shadow outline-none custom-scrollbar" id="steps" name="steps" placeholder="1. Pré-aqueça o forno a 190°C.
+2. Peneire os ingredientes secos juntos.
+3. Bata suavemente os ovos até ficar homogêneo..." rows="10"></textarea>
+</div>
+</div>
+<!-- Additional Meta -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+<div class="bg-surface-container-low p-4 rounded-xl border border-outline-variant space-y-2">
+<label class="block text-label-md text-on-surface-variant uppercase tracking-wider">Prep</label>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-sm">schedule</span>
+<input class="w-full bg-transparent border-none p-0 focus:ring-0 text-on-surface font-semibold" placeholder="15m" type="text"/>
+</div>
+</div>
+<div class="bg-surface-container-low p-4 rounded-xl border border-outline-variant space-y-2">
+<label class="block text-label-md text-on-surface-variant uppercase tracking-wider">Cozimento</label>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-sm">timer</span>
+<input class="w-full bg-transparent border-none p-0 focus:ring-0 text-on-surface font-semibold" placeholder="45m" type="text"/>
+</div>
+</div>
+<div class="bg-surface-container-low p-4 rounded-xl border border-outline-variant space-y-2">
+<label class="block text-label-md text-on-surface-variant uppercase tracking-wider">Porções</label>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-sm">group</span>
+<input class="w-full bg-transparent border-none p-0 focus:ring-0 text-on-surface font-semibold" placeholder="4" type="text"/>
+</div>
+</div>
+<div class="bg-surface-container-low p-4 rounded-xl border border-outline-variant space-y-2">
+<label class="block text-label-md text-on-surface-variant uppercase tracking-wider">Dificuldade</label>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-sm">signal_cellular_alt</span>
+<select class="w-full bg-transparent border-none p-0 focus:ring-0 text-on-surface font-semibold appearance-none">
+<option>Fácil</option>
+<option>Médio</option>
+<option>Difícil</option>
+</select>
+</div>
+</div>
+</div>
+</form>
+</main>
+<!-- Footer Action Bar -->
+<footer class="fixed bottom-0 left-0 w-full bg-surface border-t border-outline-variant z-50">
+<div class="flex justify-between items-center px-margin-mobile md:px-gutter max-w-container-max mx-auto h-20 gap-4">
+<button class="flex-1 md:flex-initial px-6 py-3 rounded-full border-2 border-outline text-on-surface font-semibold hover:bg-surface-container-low transition-all active:scale-95">
+                Cancelar
+            </button>
+<button class="flex-[2] md:flex-initial px-12 py-3 rounded-full bg-primary-container text-white font-bold text-lg shadow-lg hover:brightness-110 transition-all active:scale-95 flex items-center justify-center gap-2">
+                Salvar Receita
+                <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">save</span>
+</button>
+</div>
+</footer>
+<!-- Atmosphere Micro-interaction Script -->
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const textareas = document.querySelectorAll('textarea');
+            const inputs = document.querySelectorAll('input');
+
+            const addFocusEffect = (el) => {
+                el.addEventListener('focus', () => {
+                    el.closest('.space-y-2')?.classList.add('scale-[1.01]');
+                    el.style.transition = 'all 0.3s ease';
+                });
+                el.addEventListener('blur', () => {
+                    el.closest('.space-y-2')?.classList.remove('scale-[1.01]');
+                });
+            };
+
+            [...textareas, ...inputs].forEach(addFocusEffect);
+
+            const backBtn = document.querySelector('button .material-symbols-outlined')?.parentElement;
+            if (backBtn && backBtn.querySelector('.material-symbols-outlined').textContent === 'arrow_back') {
+                backBtn.addEventListener('click', (e) => {
+                    const hasContent = [...inputs, ...textareas].some(i => i.value.trim().length > 0);
+                    if (hasContent) {
+                        if (!confirm("Você tem alterações não salvas. Tem certeza que deseja voltar?")) {
+                            e.preventDefault();
+                        }
+                    }
+                });
+            }
+        });
+    </script>
+</body></html>

@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+
+<html class="light" lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Detalhes da Receita - Anabellecipes</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Work+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary": "#ffffff",
+                    "surface-container-low": "#fff1ed",
+                    "tertiary": "#106d20",
+                    "on-background": "#2c160e",
+                    "surface-dim": "#fbd1c4",
+                    "surface-container-highest": "#ffdbd0",
+                    "tertiary-fixed-dim": "#82db7e",
+                    "secondary": "#835500",
+                    "surface": "#fff8f6",
+                    "on-primary-container": "#572800",
+                    "surface-container": "#ffe9e3",
+                    "primary-fixed-dim": "#ffb786",
+                    "on-error": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "surface-variant": "#ffdbd0",
+                    "inverse-surface": "#442a22",
+                    "primary": "#964900",
+                    "error": "#ba1a1a",
+                    "on-surface-variant": "#574235",
+                    "on-secondary-fixed-variant": "#633f00",
+                    "on-error-container": "#93000a",
+                    "inverse-on-surface": "#ffede8",
+                    "background": "#fff8f6",
+                    "surface-container-high": "#ffe2da",
+                    "secondary-fixed": "#ffddb4",
+                    "surface-bright": "#fff8f6",
+                    "tertiary-container": "#5ab059",
+                    "tertiary-fixed": "#9df898",
+                    "on-secondary-container": "#704800",
+                    "on-surface": "#2c160e",
+                    "on-tertiary-fixed": "#002204",
+                    "on-tertiary-fixed-variant": "#005312",
+                    "on-tertiary-container": "#003f0b",
+                    "primary-container": "#f57c00",
+                    "surface-tint": "#964900",
+                    "on-primary-fixed": "#311300",
+                    "on-secondary-fixed": "#291800",
+                    "on-primary-fixed-variant": "#723600",
+                    "secondary-fixed-dim": "#ffb954",
+                    "secondary-container": "#feb64c",
+                    "outline-variant": "#dec1af",
+                    "surface-container-lowest": "#ffffff",
+                    "outline": "#8b7263",
+                    "on-primary": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "inverse-primary": "#ffb786",
+                    "primary-fixed": "#ffdcc6"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "base": "8px",
+                    "margin-mobile": "16px",
+                    "md": "24px",
+                    "xs": "4px",
+                    "lg": "48px",
+                    "sm": "12px",
+                    "gutter": "24px",
+                    "xl": "64px",
+                    "container-max": "1200px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Plus Jakarta Sans"],
+                    "headline-xl": ["Plus Jakarta Sans"],
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "headline-lg-mobile": ["Plus Jakarta Sans"],
+                    "body-md": ["Work Sans"],
+                    "label-lg": ["Work Sans"],
+                    "label-md": ["Work Sans"],
+                    "body-lg": ["Work Sans"]
+            },
+            "fontSize": {
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .step-number {
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        /* Custom checkbox style for ingredients */
+        .ingredient-checkbox:checked + span {
+            text-decoration: line-through;
+            opacity: 0.6;
+            transition: all 0.3s ease;
+        }
+        .warm-shadow {
+            box-shadow: 0px 4px 12px rgba(245, 124, 0, 0.08);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface shadow-[0px_4px_12px_rgba(245,124,0,0.08)] h-16 flex items-center px-margin-mobile md:px-gutter">
+<div class="max-w-container-max mx-auto w-full flex justify-between items-center">
+<div class="flex items-center gap-4">
+<button class="p-2 -ml-2 hover:bg-surface-container-low transition-colors duration-200 active:scale-95 text-primary">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="text-headline-md font-headline-md text-primary truncate max-w-[200px] md:max-w-md">Ensopado de Carne Clássico</h1>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 hover:bg-surface-container-low transition-colors duration-200 active:scale-95 text-primary">
+<span class="material-symbols-outlined">edit</span>
+</button>
+<button class="p-2 hover:bg-surface-container-low transition-colors duration-200 active:scale-95 text-primary">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+</button>
+</div>
+</div>
+</header>
+<main class="pt-24 pb-32 px-margin-mobile md:px-gutter max-w-container-max mx-auto">
+<!-- Hero Section -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
+<!-- Left Column: Visual & Header -->
+<div class="space-y-md lg:col-span-8">
+<div class="space-y-sm"><div class="flex gap-2 mb-4">
+<span class="bg-primary-container/10 px-3 py-1 rounded-full text-label-lg text-primary font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">schedule</span> 120 min
+</span>
+<span class="bg-tertiary-container/10 px-3 py-1 rounded-full text-label-lg text-tertiary font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">restaurant</span> 6 Porções
+</span>
+</div>
+<div class="flex flex-wrap gap-2">
+<span class="px-4 py-1 bg-secondary-container/20 text-on-secondary-container rounded-full text-label-md font-semibold">Jantar</span>
+<span class="px-4 py-1 bg-secondary-container/20 text-on-secondary-container rounded-full text-label-md font-semibold">Comida Afetiva</span>
+<span class="px-4 py-1 bg-secondary-container/20 text-on-secondary-container rounded-full text-label-md font-semibold">Cozimento Lento</span>
+</div>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-background">Ensopado de Carne Clássico</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+                        Um clássico atemporal que aquece a alma. Este ensopado de carne apresenta acém que derrete na boca, cozido lentamente com vegetais aromáticos em uma redução profundamente saborosa de vinho tinto e caldo de carne. Perfeito para noites frias e reuniões familiares onde apenas a refeição mais farta servirá.
+                    </p>
+</div>
+</div>
+<!-- Right Column: Ingredients -->
+<div class="lg:col-span-4">
+<div class="bg-white p-md rounded-xl warm-shadow border border-outline-variant/30 sticky top-24">
+<h3 class="font-headline-md text-headline-md text-on-background mb-md flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">shopping_basket</span>
+                        Ingredientes
+                    </h3>
+<ul class="space-y-4">
+<li class="flex items-start gap-3">
+<label class="flex items-center gap-3 cursor-pointer group w-full">
+<input class="ingredient-checkbox w-6 h-6 rounded border-outline text-primary focus:ring-primary-container" type="checkbox"/>
+<span class="font-body-md text-on-surface-variant group-hover:text-on-surface transition-colors">900g de Acém, cortado em cubos de 4cm</span>
+</label>
+</li>
+<li class="flex items-start gap-3">
+<label class="flex items-center gap-3 cursor-pointer group w-full">
+<input class="ingredient-checkbox w-6 h-6 rounded border-outline text-primary focus:ring-primary-container" type="checkbox"/>
+<span class="font-body-md text-on-surface-variant group-hover:text-on-surface transition-colors">4 Cenouras grandes, descascadas e fatiadas</span>
+</label>
+</li>
+<li class="flex items-start gap-3">
+<label class="flex items-center gap-3 cursor-pointer group w-full">
+<input class="ingredient-checkbox w-6 h-6 rounded border-outline text-primary focus:ring-primary-container" type="checkbox"/>
+<span class="font-body-md text-on-surface-variant group-hover:text-on-surface transition-colors">450g de Batatas Yukon Gold, cortadas em quatro</span>
+</label>
+</li>
+<li class="flex items-start gap-3">
+<label class="flex items-center gap-3 cursor-pointer group w-full">
+<input class="ingredient-checkbox w-6 h-6 rounded border-outline text-primary focus:ring-primary-container" type="checkbox"/>
+<span class="font-body-md text-on-surface-variant group-hover:text-on-surface transition-colors">2 Cebolas amarelas, picadas</span>
+</label>
+</li>
+<li class="flex items-start gap-3">
+<label class="flex items-center gap-3 cursor-pointer group w-full">
+<input class="ingredient-checkbox w-6 h-6 rounded border-outline text-primary focus:ring-primary-container" type="checkbox"/>
+<span class="font-body-md text-on-surface-variant group-hover:text-on-surface transition-colors">1 litro de Caldo de Carne</span>
+</label>
+</li>
+<li class="flex items-start gap-3">
+<label class="flex items-center gap-3 cursor-pointer group w-full">
+<input class="ingredient-checkbox w-6 h-6 rounded border-outline text-primary focus:ring-primary-container" type="checkbox"/>
+<span class="font-body-md text-on-surface-variant group-hover:text-on-surface transition-colors">250ml de Vinho Tinto Seco (Cabernet Sauvignon)</span>
+</label>
+</li>
+<li class="flex items-start gap-3">
+<label class="flex items-center gap-3 cursor-pointer group w-full">
+<input class="ingredient-checkbox w-6 h-6 rounded border-outline text-primary focus:ring-primary-container" type="checkbox"/>
+<span class="font-body-md text-on-surface-variant group-hover:text-on-surface transition-colors">3 dentes de Alho, picados</span>
+</label>
+</li>
+<li class="flex items-start gap-3">
+<label class="flex items-center gap-3 cursor-pointer group w-full">
+<input class="ingredient-checkbox w-6 h-6 rounded border-outline text-primary focus:ring-primary-container" type="checkbox"/>
+<span class="font-body-md text-on-surface-variant group-hover:text-on-surface transition-colors">2 ramos de Alecrim e Tomilho frescos</span>
+</label>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<!-- Preparation Section -->
+<div class="mt-lg max-w-3xl">
+<h3 class="font-headline-md text-headline-md text-on-background mb-md flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">description</span>
+                Preparação
+            </h3>
+<div class="space-y-lg">
+<!-- Step 1 -->
+<div class="flex gap-md group">
+<div class="step-number bg-primary-container text-on-primary-container rounded-full font-bold text-lg">1</div>
+<div class="space-y-2">
+<h4 class="font-headline-md text-lg text-on-background">Selar a Carne</h4>
+<p class="font-body-md text-on-surface-variant leading-relaxed">
+                            Tempere os cubos de carne generosamente com sal e pimenta. Em uma panela de ferro grande, aqueça o azeite em fogo médio-alto. Sele a carne em porções até dourar de todos os lados. Retire a carne e reserve.
+                        </p>
+</div>
+</div>
+<!-- Step 2 -->
+<div class="flex gap-md group">
+<div class="step-number bg-primary-container text-on-primary-container rounded-full font-bold text-lg">2</div>
+<div class="space-y-2">
+<h4 class="font-headline-md text-lg text-on-background">Refogar os Temperos</h4>
+<p class="font-body-md text-on-surface-variant leading-relaxed">
+                            Adicione as cebolas e cenouras na mesma panela. Refogue por 5-7 minutos até murcharem. Adicione o alho picado e cozinhe por mais um minuto até ficar aromático.
+                        </p>
+</div>
+</div>
+<!-- Step 3 -->
+<div class="flex gap-md group">
+<div class="step-number bg-primary-container text-on-primary-container rounded-full font-bold text-lg">3</div>
+<div class="space-y-2">
+<h4 class="font-headline-md text-lg text-on-background">Deglacear e Cozinhar</h4>
+<p class="font-body-md text-on-surface-variant leading-relaxed">
+                            Despeje o vinho tinto, raspando o fundo da panela para soltar os pedacinhos dourados. Volte a carne para a panela. Adicione o caldo de carne, as batatas e as ervas. Deixe ferver e depois reduza para fogo baixo.
+                        </p>
+</div>
+</div>
+<!-- Step 4 -->
+<div class="flex gap-md group">
+<div class="step-number bg-primary-container text-on-primary-container rounded-full font-bold text-lg">4</div>
+<div class="space-y-2">
+<h4 class="font-headline-md text-lg text-on-background">O Cozimento Lento</h4>
+<p class="font-body-md text-on-surface-variant leading-relaxed">
+                            Tampe e cozinhe por 1,5 a 2 horas, ou até que a carne esteja bem macia. Remova as ervas antes de servir. Ajuste o tempero com sal e pimenta a gosto.
+                        </p>
+</div>
+</div>
+</div>
+</div>
+<!-- Admin Controls -->
+<div class="mt-xl pt-lg border-t border-outline-variant flex justify-center md:justify-start">
+<button class="px-lg h-12 flex items-center justify-center gap-2 rounded-lg border-2 border-primary text-primary font-bold hover:bg-primary/5 transition-all duration-200 active:scale-95">
+<span class="material-symbols-outlined">delete</span>
+                Excluir Receita
+            </button>
+</div>
+</main>
+<!-- BottomNavBar (Hidden on desktop as per Shell Visibility Rules) -->
+<nav class="md:hidden fixed bottom-0 w-full z-50 bg-surface shadow-[0px_-4px_12px_rgba(245,124,0,0.08)] flex justify-around items-center px-4 py-2 rounded-t-xl border-t border-outline-variant">
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-highest transition-colors px-4 py-1 rounded-full">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-md text-label-md">Início</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-highest transition-colors px-4 py-1 rounded-full">
+<span class="material-symbols-outlined" data-icon="favorite">favorite</span>
+<span class="font-label-md text-label-md">Favoritos</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-highest transition-colors px-4 py-1 rounded-full">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-md text-label-md">Perfil</span>
+</button>
+</nav>
+<script>
+        // Micro-interactions for ingredient checking
+        document.querySelectorAll('.ingredient-checkbox').forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                if(this.checked) {
+                    console.log('Ingrediente marcado');
+                }
+            });
+        });
+
+        // Simple scroll observer for header elevation
+        const header = document.querySelector('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 20) {
+                header.classList.add('bg-surface/95', 'backdrop-blur-md');
+            } else {
+                header.classList.remove('bg-surface/95', 'backdrop-blur-md');
+            }
+        });
+    </script>
+</body></html>

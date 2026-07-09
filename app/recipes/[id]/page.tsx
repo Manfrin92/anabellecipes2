@@ -3,38 +3,55 @@
 import Link from "next/link";
 import { ArrowLeft, Edit3, ShoppingBasket, Trash2 } from "lucide-react";
 import { useParams, useRouter } from "next/navigation";
+import { useState } from "react";
 
+import { AdminLoginModal } from "@/components/admin-login-modal";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { useRecipe } from "@/hooks/use-recipe";
-import { t } from "@/lib/i18n";
-import { recipeService } from "@/services/recipe-service";
+import { isAdminAuthenticated, setAdminAuthenticated } from "@/lib/admin-auth";
 
 export default function RecipeDetailsPage() {
   const params = useParams<{ id: string }>();
   const id = params.id;
   const router = useRouter();
-  const { recipe, isLoading, error } = useRecipe(id);
+  const { recipe, isLoading, error, removeRecipe } = useRecipe(id);
+  const [isLoginOpen, setIsLoginOpen] = useState(false);
 
   async function handleDelete(): Promise<void> {
-    await recipeService.delete(id);
+    await removeRecipe();
     router.push("/");
     router.refresh();
   }
 
+  async function handleDeleteClick(): Promise<void> {
+    if (!isAdminAuthenticated()) {
+      setIsLoginOpen(true);
+      return;
+    }
+
+    await handleDelete();
+  }
+
+  async function handleLoginSuccess(): Promise<void> {
+    setAdminAuthenticated(true);
+    setIsLoginOpen(false);
+    await handleDelete();
+  }
+
   if (isLoading) {
-    return <main className="mx-auto max-w-5xl px-4 py-10">{t("detailsLoading")}</main>;
+    return <main className="mx-auto max-w-5xl px-4 py-10">Loading...</main>;
   }
 
   if (error) {
     return (
       <main className="mx-auto max-w-5xl px-4 py-10 text-(--error)">
-        {t("detailsError")}
+        Error loading recipe.
       </main>
     );
   }
 
   if (!recipe) {
-    return <main className="mx-auto max-w-5xl px-4 py-10">{t("detailsNotFound")}</main>;
+    return <main className="mx-auto max-w-5xl px-4 py-10">Recipe not found.</main>;
   }
 
   return (
@@ -43,7 +60,7 @@ export default function RecipeDetailsPage() {
         <div className="space-y-3">
           <Link
             href="/"
-            aria-label={t("back")}
+            aria-label="back"
             className={buttonVariants({ variant: "ghost", size: "icon" })}
           >
             <ArrowLeft className="h-5 w-5" />
@@ -56,7 +73,7 @@ export default function RecipeDetailsPage() {
         <div className="flex gap-2">
           <Link
             href={`/recipes/${recipe.id}/edit`}
-            aria-label={t("detailsEdit")}
+            aria-label="edit"
             className={buttonVariants({ variant: "outline", size: "icon" })}
           >
             <Edit3 className="h-4 w-4" />
@@ -68,7 +85,7 @@ export default function RecipeDetailsPage() {
         <section className="rounded-xl border border-[rgba(139,114,99,0.35)] bg-white p-6 shadow-[0_4px_12px_rgba(245,124,0,0.08)]">
           <h2 className="mb-5 flex items-center gap-2 font-headline text-2xl font-semibold">
             <ShoppingBasket className="h-5 w-5 text-(--primary)" />
-            {t("detailsIngredients")}
+            Ingredientes
           </h2>
           <ul className="space-y-3">
             {recipe.ingredients.map((ingredient) => (
@@ -81,7 +98,7 @@ export default function RecipeDetailsPage() {
 
         <section>
           <h2 className="mb-5 font-headline text-2xl font-semibold text-(--on-surface)">
-            {t("detailsPreparation")}
+            Preparo
           </h2>
           <ol className="space-y-5">
             {recipe.steps.map((step, index) => (
@@ -97,11 +114,17 @@ export default function RecipeDetailsPage() {
       </div>
 
       <div className="mt-10 border-t border-(--outline-variant) pt-6">
-        <Button variant="outline" onClick={() => void handleDelete()}>
+        <Button variant="outline" onClick={() => void handleDeleteClick()}>
           <Trash2 className="h-4 w-4" />
-          {t("detailsDelete")}
+          Deletar
         </Button>
       </div>
+
+      <AdminLoginModal
+        isOpen={isLoginOpen}
+        onClose={() => setIsLoginOpen(false)}
+        onSuccess={() => void handleLoginSuccess()}
+      />
     </main>
   );
 }

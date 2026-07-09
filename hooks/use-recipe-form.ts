@@ -5,16 +5,15 @@ import { useMemo } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 
-import { t } from "@/lib/i18n";
 import { Recipe } from "@/models/recipe";
 import { RecipeInput } from "@/models/recipe";
 import { recipeService } from "@/services/recipe-service";
 
 const recipeFormSchema = z.object({
-  title: z.string().trim().min(1, t("validationTitle")),
-  description: z.string().trim().min(1, t("validationDescription")),
-  ingredientsRaw: z.string().trim().min(1, t("validationIngredients")),
-  stepsRaw: z.string().trim().min(1, t("validationSteps")),
+  title: z.string().trim().min(1, "validationTitle"),
+  description: z.string().trim().min(1, "validationDescription"),
+  ingredientsRaw: z.string().trim().min(1, "validationIngredients"),
+  stepsRaw: z.string().trim().min(1, "validationSteps"),
 });
 
 export type RecipeFormValues = z.infer<typeof recipeFormSchema>;

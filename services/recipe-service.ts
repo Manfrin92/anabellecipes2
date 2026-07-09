@@ -1,13 +1,22 @@
 import { Recipe, RecipeInput } from "@/models/recipe";
 import { recipeRepository } from "@/repositories/in-memory-recipe-repository";
+import { supabaseRecipeRepository } from "@/repositories/supabase-recipe-repository";
 
 function normalizeText(value: string): string {
   return value.trim().toLowerCase();
 }
 
+const hasSupabaseConfig =
+  Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL) &&
+  Boolean(process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY);
+
+const activeRecipeRepository = hasSupabaseConfig
+  ? supabaseRecipeRepository
+  : recipeRepository;
+
 export const recipeService = {
   async list(search?: string): Promise<Recipe[]> {
-    const recipes = await recipeRepository.list();
+    const recipes = await activeRecipeRepository.list();
     if (!search?.trim()) {
       return recipes;
     }
@@ -19,18 +28,18 @@ export const recipeService = {
   },
 
   async getById(id: string): Promise<Recipe | null> {
-    return recipeRepository.getById(id);
+    return activeRecipeRepository.getById(id);
   },
 
   async create(data: RecipeInput): Promise<Recipe> {
-    return recipeRepository.create(data);
+    return activeRecipeRepository.create(data);
   },
 
   async update(id: string, data: RecipeInput): Promise<Recipe | null> {
-    return recipeRepository.update(id, data);
+    return activeRecipeRepository.update(id, data);
   },
 
   async delete(id: string): Promise<boolean> {
-    return recipeRepository.delete(id);
+    return activeRecipeRepository.delete(id);
   },
 };

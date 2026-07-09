@@ -9,6 +9,7 @@ interface UseRecipeResult {
   recipe: Recipe | null;
   isLoading: boolean;
   error: string;
+  removeRecipe: () => Promise<boolean>;
 }
 
 export function useRecipe(id: string): UseRecipeResult {
@@ -46,5 +47,9 @@ export function useRecipe(id: string): UseRecipeResult {
     };
   }, [id]);
 
-  return { recipe, isLoading, error };
+  async function removeRecipe(): Promise<boolean> {
+    return recipeService.delete(id);
+  }
+
+  return { recipe, isLoading, error, removeRecipe };
 }

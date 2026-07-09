@@ -133,7 +133,7 @@ export function RecipeForm({ recipe }: RecipeFormProps) {
 
       <div className="sticky bottom-0 left-0 flex gap-3 border-t border-(--outline-variant) bg-(--surface) py-4">
         <Button type="button" variant="outline" onClick={() => router.back()}>
-          Cancel
+          Cancelar
         </Button>
         <Button type="submit" disabled={isSaving}>
           <Save className="h-4 w-4" />

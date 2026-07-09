@@ -75,7 +75,7 @@ export function AdminLoginModal({ isOpen, onClose, onSuccess }: AdminLoginModalP
     >
       <div className="w-full max-w-md rounded-xl border border-(--outline-variant) bg-white p-6 shadow-[0_24px_40px_rgba(245,124,0,0.2)]">
         <h2 className="font-headline text-2xl font-semibold text-(--primary)">Admin Login</h2>
-        <p className="mt-2 text-(--on-surface-variant)">Please enter your admin credentials to continue.</p>
+        <p className="mt-2 text-(--on-surface-variant)">Por favor coloque suas credenciais para continuar.</p>
 
         <div className="mt-6 space-y-4">
           <div className="space-y-2">
@@ -86,7 +86,7 @@ export function AdminLoginModal({ isOpen, onClose, onSuccess }: AdminLoginModalP
               autoComplete="email"
               value={email}
               onChange={(event) => setEmail(event.target.value)}
-              placeholder="Enter your email"
+              placeholder="Coloque seu email"
               onKeyDown={handleKeyDown}
             />
           </div>
@@ -99,7 +99,7 @@ export function AdminLoginModal({ isOpen, onClose, onSuccess }: AdminLoginModalP
               autoComplete="current-password"
               value={password}
               onChange={(event) => setPassword(event.target.value)}
-              placeholder="Enter your password"
+              placeholder="Coloque sua senha"
               onKeyDown={handleKeyDown}
             />
           </div>
@@ -108,7 +108,7 @@ export function AdminLoginModal({ isOpen, onClose, onSuccess }: AdminLoginModalP
 
           <div className="flex gap-3 pt-2">
             <Button type="button" variant="outline" onClick={handleClose}>
-              Cancel
+              Cancelar
             </Button>
             <Button type="button" onClick={handleSubmit}>
               Login

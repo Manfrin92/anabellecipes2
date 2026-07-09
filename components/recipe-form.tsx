@@ -2,7 +2,7 @@
 
 import { Save } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { AdminLoginModal } from "@/components/admin-login-modal";
 import { Recipe } from "@/models/recipe";
@@ -31,6 +31,16 @@ export function RecipeForm({ recipe }: RecipeFormProps) {
   } = form;
 
   const isEdit = Boolean(recipe);
+
+  useEffect(() => {
+    if (!isAdminAuthenticated()) {
+      const timeoutId = window.setTimeout(() => {
+        setIsLoginOpen(true);
+      }, 0);
+
+      return () => window.clearTimeout(timeoutId);
+    }
+  }, []);
 
   async function saveRecipe(values: RecipeFormValues): Promise<void> {
     setIsSaving(true);

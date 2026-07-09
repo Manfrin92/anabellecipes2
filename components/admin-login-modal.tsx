@@ -1,10 +1,11 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { KeyboardEvent, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { getSupabaseClient } from "@/lib/supabase";
 
 interface AdminLoginModalProps {
   isOpen: boolean;
@@ -21,8 +22,7 @@ export function AdminLoginModal({ isOpen, onClose, onSuccess }: AdminLoginModalP
     return null;
   }
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>): void {
-    event.preventDefault();
+  function handleSubmit(): void {
     setError("");
 
     const hasEmail = email.trim().length > 0;
@@ -33,10 +33,30 @@ export function AdminLoginModal({ isOpen, onClose, onSuccess }: AdminLoginModalP
       return;
     }
 
+    void authenticate();
+  }
+
+  async function authenticate(): Promise<void> {
+    const { error: signInError } = await getSupabaseClient().auth.signInWithPassword({
+      email: email.trim(),
+      password,
+    });
+
+    if (signInError) {
+      setError(signInError.message);
+      return;
+    }
+
     onSuccess();
     setEmail("");
     setPassword("");
     setError("");
+  }
+
+  function handleKeyDown(event: KeyboardEvent<HTMLInputElement>): void {
+    if (event.key === "Enter") {
+      handleSubmit();
+    }
   }
 
   function handleClose(): void {
@@ -57,7 +77,7 @@ export function AdminLoginModal({ isOpen, onClose, onSuccess }: AdminLoginModalP
         <h2 className="font-headline text-2xl font-semibold text-(--primary)">Admin Login</h2>
         <p className="mt-2 text-(--on-surface-variant)">Please enter your admin credentials to continue.</p>
 
-        <form className="mt-6 space-y-4" onSubmit={handleSubmit}>
+        <div className="mt-6 space-y-4">
           <div className="space-y-2">
             <Label htmlFor="admin-email">Email</Label>
             <Input
@@ -67,6 +87,7 @@ export function AdminLoginModal({ isOpen, onClose, onSuccess }: AdminLoginModalP
               value={email}
               onChange={(event) => setEmail(event.target.value)}
               placeholder="Enter your email"
+              onKeyDown={handleKeyDown}
             />
           </div>
 
@@ -79,6 +100,7 @@ export function AdminLoginModal({ isOpen, onClose, onSuccess }: AdminLoginModalP
               value={password}
               onChange={(event) => setPassword(event.target.value)}
               placeholder="Enter your password"
+              onKeyDown={handleKeyDown}
             />
           </div>
 
@@ -88,9 +110,11 @@ export function AdminLoginModal({ isOpen, onClose, onSuccess }: AdminLoginModalP
             <Button type="button" variant="outline" onClick={handleClose}>
               Cancel
             </Button>
-            <Button type="submit">Login</Button>
+            <Button type="button" onClick={handleSubmit}>
+              Login
+            </Button>
           </div>
-        </form>
+        </div>
       </div>
     </div>
   );

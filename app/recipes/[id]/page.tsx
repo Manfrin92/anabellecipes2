@@ -8,7 +8,7 @@ import { useState } from "react";
 import { AdminLoginModal } from "@/components/admin-login-modal";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { useRecipe } from "@/hooks/use-recipe";
-import { isAdminAuthenticated, setAdminAuthenticated } from "@/lib/admin-auth";
+import { isAdminAuthenticated } from "@/lib/admin-auth";
 
 export default function RecipeDetailsPage() {
   const params = useParams<{ id: string }>();
@@ -24,7 +24,7 @@ export default function RecipeDetailsPage() {
   }
 
   async function handleDeleteClick(): Promise<void> {
-    if (!isAdminAuthenticated()) {
+    if (!(await isAdminAuthenticated())) {
       setIsLoginOpen(true);
       return;
     }
@@ -33,7 +33,6 @@ export default function RecipeDetailsPage() {
   }
 
   async function handleLoginSuccess(): Promise<void> {
-    setAdminAuthenticated(true);
     setIsLoginOpen(false);
     await handleDelete();
   }

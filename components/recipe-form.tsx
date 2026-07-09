@@ -5,13 +5,13 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 
 import { AdminLoginModal } from "@/components/admin-login-modal";
-import { Recipe } from "@/models/recipe";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { useRecipeForm, RecipeFormValues } from "@/hooks/use-recipe-form";
-import { isAdminAuthenticated, setAdminAuthenticated } from "@/lib/admin-auth";
+import { isAdminAuthenticated } from "@/lib/admin-auth";
+import { Recipe } from "@/models/recipe";
 
 interface RecipeFormProps {
   recipe?: Recipe | null;
@@ -33,13 +33,21 @@ export function RecipeForm({ recipe }: RecipeFormProps) {
   const isEdit = Boolean(recipe);
 
   useEffect(() => {
-    if (!isAdminAuthenticated()) {
-      const timeoutId = window.setTimeout(() => {
-        setIsLoginOpen(true);
-      }, 0);
+    let timeoutId: number | undefined;
 
-      return () => window.clearTimeout(timeoutId);
-    }
+    void (async () => {
+      if (!(await isAdminAuthenticated())) {
+        timeoutId = window.setTimeout(() => {
+          setIsLoginOpen(true);
+        }, 0);
+      }
+    })();
+
+    return () => {
+      if (timeoutId !== undefined) {
+        window.clearTimeout(timeoutId);
+      }
+    };
   }, []);
 
   async function saveRecipe(values: RecipeFormValues): Promise<void> {
@@ -58,7 +66,7 @@ export function RecipeForm({ recipe }: RecipeFormProps) {
   }
 
   const onSubmit = handleSubmit(async (values) => {
-    if (!isAdminAuthenticated()) {
+    if (!(await isAdminAuthenticated())) {
       setPendingValues(values);
       setIsLoginOpen(true);
       return;
@@ -68,7 +76,6 @@ export function RecipeForm({ recipe }: RecipeFormProps) {
   });
 
   async function handleLoginSuccess(): Promise<void> {
-    setAdminAuthenticated(true);
     setIsLoginOpen(false);
 
     if (!pendingValues) {
@@ -84,22 +91,13 @@ export function RecipeForm({ recipe }: RecipeFormProps) {
     <form className="space-y-8" onSubmit={onSubmit}>
       <div className="space-y-2">
         <Label htmlFor="title">Title</Label>
-        <Input
-          id="title"
-          placeholder="Título"
-          {...register("title")}
-        />
+        <Input id="title" placeholder="Título" {...register("title")} />
         {errors.title && <p className="text-sm text-(--error)">{errors.title.message}</p>}
       </div>
 
       <div className="space-y-2">
         <Label htmlFor="description">Description</Label>
-        <Textarea
-          id="description"
-          rows={3}
-          placeholder="Descrição"
-          {...register("description")}
-        />
+        <Textarea id="description" rows={3} placeholder="Descrição" {...register("description")} />
         {errors.description && (
           <p className="text-sm text-(--error)">{errors.description.message}</p>
         )}

@@ -90,13 +90,13 @@ export function RecipeForm({ recipe }: RecipeFormProps) {
   return (
     <form className="space-y-8" onSubmit={onSubmit}>
       <div className="space-y-2">
-        <Label htmlFor="title">Title</Label>
+        <Label htmlFor="title">Nome</Label>
         <Input id="title" placeholder="Título" {...register("title")} />
         {errors.title && <p className="text-sm text-(--error)">{errors.title.message}</p>}
       </div>
 
       <div className="space-y-2">
-        <Label htmlFor="description">Description</Label>
+        <Label htmlFor="description">Descrição</Label>
         <Textarea id="description" rows={3} placeholder="Descrição" {...register("description")} />
         {errors.description && (
           <p className="text-sm text-(--error)">{errors.description.message}</p>
@@ -104,7 +104,7 @@ export function RecipeForm({ recipe }: RecipeFormProps) {
       </div>
 
       <div className="space-y-2">
-        <Label htmlFor="ingredientsRaw">Ingredients</Label>
+        <Label htmlFor="ingredientsRaw">Ingredientes</Label>
         <Textarea
           id="ingredientsRaw"
           rows={8}
@@ -117,7 +117,7 @@ export function RecipeForm({ recipe }: RecipeFormProps) {
       </div>
 
       <div className="space-y-2">
-        <Label htmlFor="stepsRaw">Steps</Label>
+        <Label htmlFor="stepsRaw">Passos</Label>
         <Textarea
           id="stepsRaw"
           rows={10}
